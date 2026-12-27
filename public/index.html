@@ -1,0 +1,1702 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Entangled Evidence — Search for Agents</title>
+  <style>
+    :root {
+      --navy: #1B2A4A;
+      --sand: #E8D8B9;
+      --tangerine: #F8921D;
+      --navy-muted: #425374;
+      --sand-muted: #B8AE9A;
+      --navy-line: rgba(27, 42, 74, 0.16);
+      --sand-line: rgba(232, 216, 185, 0.22);
+      --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+      --sans: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--navy);
+      color: var(--sand);
+      font-family: var(--sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea, a {
+      font-family: inherit;
+    }
+
+    /* High-visibility keyboard focus everywhere */
+    :focus-visible {
+      outline: 3px solid var(--tangerine);
+      outline-offset: 2px;
+    }
+    .on-tangerine:focus-visible,
+    .btn-primary:focus-visible,
+    .seam-btn:focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 2px;
+    }
+    .on-sand :focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px 56px;
+    }
+
+    /* ================= TOP BAR WITH FOLDER TAB ================= */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .brand-tab {
+      position: relative;
+      background: var(--sand);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 64px;
+      padding: 0 26px 0 22px;
+      border-radius: 0 0 26px 26px;
+      align-self: flex-start;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+    }
+
+    /* Inverted rounded corners (fillets) connecting the folder tab to the top edge */
+    .brand-tab .fillet {
+      position: absolute;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+    }
+    .brand-tab .fillet-left { left: -24px; }
+    .brand-tab .fillet-right { right: -24px; }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .nav-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1.5px solid var(--sand-line);
+    }
+
+    .nav-pill {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--sand);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .nav-pill:hover {
+      background: rgba(232, 216, 185, 0.12);
+    }
+    .nav-pill[aria-current="page"] {
+      background: var(--sand);
+      color: var(--navy);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--sand-line);
+      color: var(--sand);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--sand-muted);
+    }
+    .status-pill.is-online .status-dot { background: var(--tangerine); }
+    .status-pill.is-error { border-color: var(--tangerine); color: var(--tangerine); }
+    .status-pill.is-error .status-dot { background: var(--tangerine); }
+
+    /* ================= VIEWS ================= */
+    .view { display: none; }
+    .view.is-active { display: block; }
+
+    /* ================= FOLDER-TAB PANEL ================= */
+    .folder-panel {
+      position: relative;
+      margin-top: 28px;
+    }
+
+    .panel-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 22px;
+      background: var(--sand);
+      color: var(--navy);
+      border-radius: 18px 18px 0 0;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-left: 50px;
+    }
+    .panel-tab .fillet {
+      position: absolute;
+      bottom: 0;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+    }
+    .panel-tab .fillet-left { left: -18px; }
+    .panel-tab .fillet-right { right: -18px; }
+
+    .panel-body {
+      background: var(--sand);
+      color: var(--navy);
+      border-radius: 32px;
+      padding: 36px;
+    }
+
+    /* ================= HERO PANEL ================= */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: stretch;
+      position: relative;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 10px 8px 4px;
+      min-width: 0;
+    }
+
+    .hero-title {
+      margin: 0 0 14px;
+      font-size: clamp(36px, 4.8vw, 58px);
+      line-height: 1.02;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+    }
+
+    .hero-lead {
+      margin: 0 0 26px;
+      font-size: 16px;
+      color: var(--navy-muted);
+      max-width: 42ch;
+    }
+
+    .query-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #DFCEAE;
+      border: 2px solid var(--navy);
+      border-radius: 999px;
+      padding: 6px 6px 6px 20px;
+    }
+
+    .query-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 10px 0;
+    }
+    .query-input::placeholder { color: var(--navy-muted); }
+    .query-input:focus-visible { outline: none; }
+    .query-form:focus-within {
+      outline: 3px solid var(--tangerine);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--tangerine);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      padding: 13px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.1s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1.5px solid var(--navy);
+      background: transparent;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { background: rgba(27, 42, 74, 0.08); }
+
+    .options-disclosure {
+      margin-top: 14px;
+    }
+    .options-disclosure summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-muted);
+      cursor: pointer;
+      list-style: none;
+      padding: 4px 2px;
+      border-radius: 6px;
+    }
+    .options-disclosure summary::-webkit-details-marker { display: none; }
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .field-select {
+      border: 1.5px solid var(--navy);
+      background: var(--sand);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Round tangerine button centered right on the seam between left and right */
+    .seam-btn {
+      position: absolute;
+      left: calc(50% - 34px);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      border: 6px solid var(--sand);
+      background: var(--tangerine);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 4;
+      transition: transform 0.14s ease;
+    }
+    .seam-btn:hover { transform: translateY(-50%) scale(1.06); }
+    .seam-btn:active { transform: translateY(-50%) scale(0.98); }
+    .seam-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .seam-btn svg { width: 26px; height: 26px; display: block; }
+
+    /* Right navy proof block */
+    .proof-block {
+      background: var(--navy);
+      color: var(--sand);
+      border-radius: 26px;
+      padding: 32px 32px 28px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 310px;
+      min-width: 0;
+    }
+
+    .proof-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .proof-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sand);
+    }
+
+    .proof-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--sand-line);
+      color: var(--sand);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .proof-tag.is-highlight {
+      background: var(--tangerine);
+      border-color: var(--tangerine);
+      color: var(--navy);
+    }
+
+    .proof-quote {
+      margin: 0 0 22px;
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.48;
+      font-weight: 600;
+      color: var(--sand);
+      word-break: break-word;
+    }
+
+    .proof-quote mark {
+      background: var(--tangerine);
+      color: var(--navy);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .proof-empty {
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--sand-muted);
+      margin: 0;
+    }
+
+    .proof-meta {
+      border-top: 1.5px solid var(--sand-line);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--sand);
+    }
+    .proof-source {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .proof-date {
+      white-space: nowrap;
+      color: var(--sand-muted);
+    }
+
+    /* ================= LOWER PIPELINE PANEL ================= */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.55fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .step-explainer {
+      min-width: 0;
+    }
+    .step-eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy-muted);
+      margin-bottom: 8px;
+    }
+    .step-title {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+    }
+    .step-desc {
+      margin: 0 0 20px;
+      font-size: 15px;
+      color: var(--navy-muted);
+    }
+    .step-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rail-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--navy-line);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-muted);
+    }
+    .rail-item.is-active {
+      border-color: var(--navy);
+      background: var(--tangerine);
+      color: var(--navy);
+    }
+    .rail-item.is-done {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: var(--sand);
+    }
+    .rail-item .rail-ms {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .step-card {
+      background: #DFCEAE;
+      border: 2px solid var(--navy-line);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 290px;
+      min-width: 0;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .step-card.is-loading {
+      border-color: var(--tangerine);
+    }
+    .step-card.is-done {
+      border-color: var(--navy);
+      background: var(--sand);
+    }
+    .step-card.is-error {
+      border-color: var(--navy);
+      background: #DFCEAE;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1.5px solid var(--navy-line);
+      padding-bottom: 12px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+    .card-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1.5px solid var(--navy-line);
+      color: var(--navy-muted);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .step-card.is-loading .card-pill {
+      background: var(--tangerine);
+      border-color: var(--tangerine);
+      color: var(--navy);
+    }
+    .step-card.is-done .card-pill {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--sand);
+    }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      min-width: 0;
+    }
+
+    .card-empty {
+      color: var(--navy-muted);
+      font-size: 13.5px;
+      margin: auto 0;
+    }
+
+    .card-error {
+      color: var(--navy);
+      background: var(--tangerine);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .list-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: #DFCEAE;
+      color: var(--navy);
+      border: 1.5px solid var(--navy-line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .list-btn:hover {
+      border-color: var(--navy);
+      background: var(--sand);
+    }
+    .list-btn.is-selected {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: var(--sand);
+    }
+    .list-btn-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .list-btn-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      opacity: 0.78;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .open-excerpt {
+      background: var(--navy);
+      color: var(--sand);
+      border-radius: 14px;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 210px;
+      overflow: auto;
+    }
+    .open-excerpt mark {
+      background: var(--tangerine);
+      color: var(--navy);
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .open-table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1.5px solid var(--navy);
+      background: var(--navy);
+      color: var(--sand);
+      max-height: 210px;
+    }
+    table.slice-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    table.slice-table th, table.slice-table td {
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--sand-line);
+      vertical-align: top;
+    }
+    table.slice-table th {
+      color: var(--tangerine);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ================= PROOF VIEW ================= */
+    .sub-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .claim-textarea {
+      width: 100%;
+      min-height: 118px;
+      border: 2px solid var(--navy);
+      background: #DFCEAE;
+      color: var(--navy);
+      border-radius: 20px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-family: var(--mono);
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+    .claim-textarea::placeholder { color: var(--navy-muted); }
+
+    .result-group-title {
+      margin: 0 0 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .claim-card {
+      background: var(--navy);
+      color: var(--sand);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .claim-card.is-dropped {
+      background: #DFCEAE;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+    .claim-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .claim-card-title {
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .claim-quote {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      line-height: 1.48;
+      border-left: 4px solid var(--tangerine);
+      padding-left: 12px;
+    }
+    .claim-meta {
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      opacity: 0.78;
+      overflow-wrap: anywhere;
+    }
+
+    /* ================= SCORES VIEW ================= */
+    .scores-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .scores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .score-card {
+      background: #DFCEAE;
+      border: 2px solid var(--navy);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .score-card.is-pass {
+      background: var(--navy);
+      color: var(--sand);
+    }
+    .score-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-card-name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .score-card-detail {
+      font-family: var(--mono);
+      font-size: 12px;
+      opacity: 0.85;
+      word-break: break-word;
+    }
+
+    /* ================= LOADING PULSE (NO GLOW/GRADIENT) ================= */
+    .loading-line {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(27, 42, 74, 0.14);
+      margin-bottom: 8px;
+      animation: fadePulse 1.1s ease-in-out infinite;
+    }
+    .proof-block .loading-line {
+      background: rgba(232, 216, 185, 0.18);
+    }
+    @keyframes fadePulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    /* ================= MOBILE / TABLET ================= */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .seam-btn {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        margin: -48px auto -48px;
+      }
+      .seam-btn:hover { transform: scale(1.05); }
+      .seam-btn:active { transform: scale(0.98); }
+      .proof-block {
+        padding: 44px 26px 26px;
+        min-height: 240px;
+      }
+      .lower-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .cards-3 {
+        grid-template-columns: 1fr;
+      }
+      .sub-hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell { padding: 0 14px 40px; }
+      .topbar {
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .brand-tab {
+        height: 54px;
+        padding: 0 18px;
+        font-size: 16px;
+      }
+      .brand-tab .fillet-left { display: none; }
+      .status-pill {
+        margin-left: auto;
+        font-size: 11px;
+        padding: 7px 12px;
+      }
+      .nav-pills {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .nav-pill {
+        flex: 1;
+        text-align: center;
+        padding: 9px 10px;
+        font-size: 13px;
+      }
+      .panel-tab {
+        margin-left: 44px;
+        font-size: 11px;
+      }
+      .panel-body {
+        padding: 22px 18px;
+        border-radius: 26px;
+      }
+      .query-form {
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 22px;
+        padding: 10px 12px;
+      }
+      .query-input {
+        padding: 8px 4px;
+      }
+      .btn-primary {
+        width: 100%;
+      }
+      .proof-meta {
+        flex-direction: column;
+      }
+      .step-card {
+        min-height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Top bar: folder-tab logo, nav pills, status pill -->
+    <header class="topbar">
+      <a class="brand-tab on-sand" href="#search" data-nav="search" aria-label="Entangled Evidence home">
+        <svg class="fillet fillet-left" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M24 0 L24 24 A24 24 0 0 0 0 0 Z" fill="#E8D8B9"/>
+        </svg>
+        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="7" fill="#1B2A4A"/>
+          <path d="M9 10h10M9 14h6M9 18h10" stroke="#E8D8B9" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="19" cy="14" r="2.6" fill="#F8921D"/>
+        </svg>
+        <span>Entangled</span>
+        <svg class="fillet fillet-right" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M0 0 L0 24 A24 24 0 0 1 24 0 Z" fill="#E8D8B9"/>
+        </svg>
+      </a>
+
+      <nav class="nav-pills" aria-label="Primary navigation">
+        <button class="nav-pill" type="button" data-nav="search" aria-current="page">Search</button>
+        <button class="nav-pill" type="button" data-nav="proof">Proof</button>
+        <button class="nav-pill" type="button" data-nav="scores">Scores</button>
+      </nav>
+
+      <div class="status-pill" id="statusPill" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">Checking...</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= VIEW 1: SEARCH ================= -->
+      <section class="view is-active" id="view-search" aria-label="Search">
+        <!-- Hero Panel -->
+        <div class="folder-panel">
+          <div class="panel-tab" aria-hidden="true">
+            <svg class="fillet fillet-left" viewBox="0 0 18 18"><path d="M18 18 L18 0 A18 18 0 0 1 0 18 Z" fill="#E8D8B9"/></svg>
+            Search for Agents
+            <svg class="fillet fillet-right" viewBox="0 0 18 18"><path d="M0 18 L0 0 A18 18 0 0 0 18 18 Z" fill="#E8D8B9"/></svg>
+          </div>
+          <div class="panel-body on-sand">
+            <div class="hero-grid">
+              <div class="hero-left">
+                <h1 class="hero-title">Every claim, with proof</h1>
+                <p class="hero-lead">Ask a question. Entangled runs Find, Inspect, and Open to return the exact quote from the right slice.</p>
+
+                <form class="query-form" id="searchForm">
+                  <label class="sr-only" for="queryInput">Search query</label>
+                  <input
+                    id="queryInput"
+                    class="query-input"
+                    type="text"
+                    placeholder="Ask a question..."
+                    value="How much does onboarding email lift activation?"
+                    autocomplete="off"
+                    required
+                  />
+                  <button class="btn-primary" id="runBtn" type="submit">Run</button>
+                </form>
+
+                <details class="options-disclosure">
+                  <summary>Search options</summary>
+                  <div class="options-row">
+                    <label class="sr-only" for="sourceSelect">Source</label>
+                    <select id="sourceSelect" class="field-select">
+                      <option value="fixtures">Demo fixtures</option>
+                      <option value="live">Live web</option>
+                    </select>
+                    <label class="sr-only" for="roleSelect">Role</label>
+                    <select id="roleSelect" class="field-select">
+                      <option value="general">Role: General</option>
+                      <option value="sales">Role: Sales</option>
+                      <option value="product">Role: Product</option>
+                      <option value="research">Role: Research</option>
+                      <option value="engineering">Role: Engineering</option>
+                      <option value="security">Role: Security</option>
+                    </select>
+                    <label class="sr-only" for="freshnessSelect">Freshness</label>
+                    <select id="freshnessSelect" class="field-select">
+                      <option value="any">Any date</option>
+                      <option value="recent">Recent</option>
+                      <option value="year">Past year</option>
+                      <option value="month">Past month</option>
+                    </select>
+                  </div>
+                </details>
+              </div>
+
+              <!-- Round tangerine button sitting between left and right -->
+              <button
+                class="seam-btn"
+                id="seamRunBtn"
+                type="button"
+                aria-label="Run search pipeline"
+                title="Run search pipeline"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 5 7 7-7 7"></path>
+                </svg>
+              </button>
+
+              <!-- Right large navy block: exact quote, highlighted, source & date -->
+              <article class="proof-block" id="proofBlock" aria-live="polite">
+                <div class="proof-top">
+                  <span class="proof-kicker">Exact Quote</span>
+                  <span class="proof-tag" id="proofTag">Waiting</span>
+                </div>
+                <div id="proofContent">
+                  <p class="proof-empty">Run a query to extract an exact quote with its source and date.</p>
+                </div>
+                <div class="proof-meta" id="proofMeta">
+                  <span class="proof-source">Source: none yet</span>
+                  <span class="proof-date">Date: —</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lower Panel: Left explains current step; Right has Find, Inspect, Open cards -->
+        <div class="folder-panel">
+          <div class="panel-tab" aria-hidden="true">
+            <svg class="fillet fillet-left" viewBox="0 0 18 18"><path d="M18 18 L18 0 A18 18 0 0 1 0 18 Z" fill="#E8D8B9"/></svg>
+            Pipeline Trace
+            <svg class="fillet fillet-right" viewBox="0 0 18 18"><path d="M0 18 L0 0 A18 18 0 0 0 18 18 Z" fill="#E8D8B9"/></svg>
+          </div>
+          <div class="panel-body on-sand">
+            <div class="lower-grid">
+              <div class="step-explainer">
+                <div class="step-eyebrow" id="stepEyebrow">Ready</div>
+                <h2 class="step-title" id="stepTitle">Three steps, in order</h2>
+                <p class="step-desc" id="stepDesc">Start with a query above. Each card fills in as the engine returns real results.</p>
+
+                <div class="step-rail" aria-label="Pipeline progress">
+                  <div class="rail-item" id="railFind">
+                    <span>1. Find</span>
+                    <span class="rail-ms" id="railFindMs">—</span>
+                  </div>
+                  <div class="rail-item" id="railInspect">
+                    <span>2. Inspect</span>
+                    <span class="rail-ms" id="railInspectMs">—</span>
+                  </div>
+                  <div class="rail-item" id="railOpen">
+                    <span>3. Open</span>
+                    <span class="rail-ms" id="railOpenMs">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cards-3">
+                <section class="step-card" id="cardFind" aria-labelledby="titleFind">
+                  <div class="card-head">
+                    <h3 class="card-title" id="titleFind">Find</h3>
+                    <span class="card-pill" id="pillFind">Idle</span>
+                  </div>
+                  <div class="card-body" id="bodyFind">
+                    <p class="card-empty">Ranked sources with trust score and date appear here.</p>
+                  </div>
+                </section>
+
+                <section class="step-card" id="cardInspect" aria-labelledby="titleInspect">
+                  <div class="card-head">
+                    <h3 class="card-title" id="titleInspect">Inspect</h3>
+                    <span class="card-pill" id="pillInspect">Idle</span>
+                  </div>
+                  <div class="card-body" id="bodyInspect">
+                    <p class="card-empty">Section and table outline for the chosen source appears here.</p>
+                  </div>
+                </section>
+
+                <section class="step-card" id="cardOpen" aria-labelledby="titleOpen">
+                  <div class="card-head">
+                    <h3 class="card-title" id="titleOpen">Open</h3>
+                    <span class="card-pill" id="pillOpen">Idle</span>
+                  </div>
+                  <div class="card-body" id="bodyOpen">
+                    <p class="card-empty">Only the exact requested slice appears here.</p>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VIEW 2: PROOF ================= -->
+      <section class="view" id="view-proof" aria-label="Proof">
+        <div class="folder-panel">
+          <div class="panel-tab" aria-hidden="true">
+            <svg class="fillet fillet-left" viewBox="0 0 18 18"><path d="M18 18 L18 0 A18 18 0 0 1 0 18 Z" fill="#E8D8B9"/></svg>
+            Claim Verification
+            <svg class="fillet fillet-right" viewBox="0 0 18 18"><path d="M0 18 L0 0 A18 18 0 0 0 18 18 Z" fill="#E8D8B9"/></svg>
+          </div>
+          <div class="panel-body on-sand">
+            <div class="sub-hero">
+              <div>
+                <h1 class="hero-title" style="font-size:clamp(30px,3.8vw,44px)">Check claims against source text</h1>
+                <p class="hero-lead">Enter one claim per line. Unsupported or distorted claims are dropped; verified claims keep their exact quote.</p>
+                <label class="sr-only" for="proofClaimsInput">Draft claims</label>
+                <textarea
+                  id="proofClaimsInput"
+                  class="claim-textarea"
+                  placeholder="One claim per line..."
+                >Onboarding emails lift activation by 40% for every SaaS team.
+Triggered onboarding emails increased median 7-day activation from 26.0% to 30.2%, a +16.2% relative lift.
+Onboarding emails increase revenue by 88%.</textarea>
+                <button class="btn-primary" id="verifyClaimsBtn" type="button">Verify claims</button>
+              </div>
+              <div id="proofResults" aria-live="polite">
+                <div class="proof-block" style="padding:28px;min-height:220px">
+                  <div class="proof-top">
+                    <span class="proof-kicker">Verdicts</span>
+                    <span class="proof-tag">Idle</span>
+                  </div>
+                  <p class="proof-empty">Run Verify claims to check each line using your active Search query and source setting.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VIEW 3: SCORES ================= -->
+      <section class="view" id="view-scores" aria-label="Scores">
+        <div class="folder-panel">
+          <div class="panel-tab" aria-hidden="true">
+            <svg class="fillet fillet-left" viewBox="0 0 18 18"><path d="M18 18 L18 0 A18 18 0 0 1 0 18 Z" fill="#E8D8B9"/></svg>
+            Engine Checks
+            <svg class="fillet fillet-right" viewBox="0 0 18 18"><path d="M0 18 L0 0 A18 18 0 0 0 18 18 Z" fill="#E8D8B9"/></svg>
+          </div>
+          <div class="panel-body on-sand">
+            <div class="scores-header">
+              <div>
+                <h1 class="hero-title" style="font-size:clamp(30px,3.8vw,44px);margin-bottom:8px">Engine test suite</h1>
+                <p class="hero-lead" style="margin:0" id="scoresSummary">Run the built-in 7-case check from <code>/api/benchmark</code> to inspect live pass/fail status.</p>
+              </div>
+              <button class="btn-primary" id="runScoresBtn" type="button">Run checks</button>
+            </div>
+            <div id="scoresOut" aria-live="polite">
+              <div class="proof-block" style="padding:28px;min-height:160px">
+                <p class="proof-empty">No checks run in this session yet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) =>
+      String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const state = {
+      view: "search",
+      running: false,
+      query: "",
+      findData: null,
+      inspectData: null,
+      openData: null,
+      selectedUrl: null,
+      selectedSliceId: null,
+    };
+
+    async function api(path, body) {
+      const opts =
+        body === undefined
+          ? { method: "GET" }
+          : {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify(body),
+            };
+      const resp = await fetch(path, opts);
+      let data;
+      try {
+        data = await resp.json();
+      } catch {
+        data = {};
+      }
+      if (!resp.ok) {
+        const msg =
+          typeof data?.error === "string"
+            ? data.error
+            : data?.error?.message || resp.statusText || "Request failed";
+        throw new Error(msg);
+      }
+      return data;
+    }
+
+    function setView(viewName) {
+      state.view = viewName;
+      document.querySelectorAll(".view").forEach((el) => {
+        el.classList.toggle("is-active", el.id === `view-${viewName}`);
+      });
+      document.querySelectorAll(".nav-pill").forEach((btn) => {
+        if (btn.dataset.nav === viewName) {
+          btn.setAttribute("aria-current", "page");
+        } else {
+          btn.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    document.querySelectorAll("[data-nav]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = el.dataset.nav;
+        if (target) setView(target);
+      });
+    });
+
+    function setStepStatus(step, status, msText) {
+      const cap = step.charAt(0).toUpperCase() + step.slice(1);
+      const card = $(`card${cap}`);
+      const pill = $(`pill${cap}`);
+      const rail = $(`rail${cap}`);
+      const railMs = $(`rail${cap}Ms`);
+
+      card.classList.remove("is-loading", "is-done", "is-error");
+      rail.classList.remove("is-active", "is-done");
+
+      if (status === "loading") {
+        card.classList.add("is-loading");
+        rail.classList.add("is-active");
+        pill.textContent = "Running";
+        railMs.textContent = "...";
+      } else if (status === "done") {
+        card.classList.add("is-done");
+        rail.classList.add("is-done");
+        pill.textContent = "Done";
+        railMs.textContent = msText || "ok";
+      } else if (status === "error") {
+        card.classList.add("is-error");
+        pill.textContent = "Error";
+        railMs.textContent = "err";
+      } else {
+        pill.textContent = "Idle";
+        railMs.textContent = "—";
+      }
+    }
+
+    function setExplainer(eyebrow, title, desc) {
+      $("stepEyebrow").textContent = eyebrow;
+      $("stepTitle").textContent = title;
+      $("stepDesc").textContent = desc;
+    }
+
+    function setRunning(flag) {
+      state.running = flag;
+      $("runBtn").disabled = flag;
+      $("seamRunBtn").disabled = flag;
+      $("runBtn").textContent = flag ? "Running..." : "Run";
+    }
+
+    function pickBestQuote(text, query) {
+      const clean = String(text || "").replace(/\s+/g, " ").trim();
+      if (!clean) return { quote: "", highlight: "" };
+      const sentences = clean.split(/(?<=[.!?])\s+/).filter((s) => s.length >= 20);
+      const qWords = String(query || "")
+        .toLowerCase()
+        .split(/[^a-z0-9%]+/)
+        .filter((w) => w.length >= 3);
+
+      let best = sentences[0] || clean.slice(0, 220);
+      let bestScore = -1;
+      for (const s of sentences.slice(0, 40)) {
+        const lower = s.toLowerCase();
+        let score = qWords.reduce((acc, w) => acc + (lower.includes(w) ? 1 : 0), 0);
+        if (/\d+%|\$\d|\d{4}/.test(s)) score += 1.5;
+        if (score > bestScore) {
+          bestScore = score;
+          best = s;
+        }
+      }
+      const trimmed = best.length > 260 ? best.slice(0, 257).trimEnd() + "..." : best;
+      const numMatch =
+        trimmed.match(/(?:up to\s+)?\+\d+(?:\.\d+)?%(?:\s+relative\s+lift)?/i) ||
+        trimmed.match(/\d+(?:\.\d+)?\s+percentage\s+point\s+gain/i) ||
+        trimmed.match(/(?:up to\s+)?\d+(?:\.\d+)?%|\$[\d,]+(?:\.\d+)?/i);
+      return { quote: trimmed, highlight: numMatch ? numMatch[0] : "" };
+    }
+
+    function highlightExact(text, span) {
+      const safe = esc(text);
+      if (!span) return safe;
+      const safeSpan = esc(span);
+      const idx = safe.indexOf(safeSpan);
+      if (idx === -1) return safe;
+      return `${safe.slice(0, idx)}<mark>${safeSpan}</mark>${safe.slice(idx + safeSpan.length)}`;
+    }
+
+    function renderProofLoading() {
+      $("proofTag").textContent = "Working";
+      $("proofTag").className = "proof-tag is-highlight";
+      $("proofContent").innerHTML = `
+        <div class="loading-line" style="width:94%"></div>
+        <div class="loading-line" style="width:86%"></div>
+        <div class="loading-line" style="width:62%"></div>
+      `;
+      $("proofMeta").innerHTML = `
+        <span class="proof-source">Resolving exact slice...</span>
+        <span class="proof-date">Date: —</span>
+      `;
+    }
+
+    function renderProofError(message) {
+      $("proofTag").textContent = "Error";
+      $("proofTag").className = "proof-tag is-highlight";
+      $("proofContent").innerHTML = `<p class="proof-quote" style="font-size:17px">${esc(message)}</p>`;
+      $("proofMeta").innerHTML = `
+        <span class="proof-source">Source: unavailable</span>
+        <span class="proof-date">Date: —</span>
+      `;
+    }
+
+    function renderProofFromOpen(openData, query) {
+      const rawText = openData.text || "";
+      const { quote, highlight } = pickBestQuote(rawText, query);
+      if (!quote) {
+        $("proofTag").textContent = "No quote";
+        $("proofTag").className = "proof-tag";
+        $("proofContent").innerHTML = `<p class="proof-empty">This slice did not contain extractable quote text.</p>`;
+      } else {
+        $("proofTag").textContent = openData.slice_id || "Verified";
+        $("proofTag").className = "proof-tag is-highlight";
+        $("proofContent").innerHTML = `<blockquote class="proof-quote">"${highlightExact(quote, highlight)}"</blockquote>`;
+      }
+      const dateLabel = openData.published_date ? openData.published_date : "Date unknown";
+      $("proofMeta").innerHTML = `
+        <span class="proof-source" title="${esc(openData.url)}">${esc(openData.url)}</span>
+        <span class="proof-date">${esc(dateLabel)}</span>
+      `;
+    }
+
+    function renderFindCard(data) {
+      const results = data.results || [];
+      if (results.length === 0) {
+        const warnMsg = data.warnings?.[0]?.message || "No sources matched this query.";
+        $("bodyFind").innerHTML = `<p class="card-empty">${esc(warnMsg)}</p>`;
+        return;
+      }
+      $("bodyFind").innerHTML = results
+        .slice(0, 4)
+        .map((r) => {
+          const isSel = r.url === state.selectedUrl;
+          const dateTxt = r.published_date || "no date";
+          return `
+            <button type="button" class="list-btn ${isSel ? "is-selected" : ""}" data-find-url="${esc(r.url)}">
+              <span class="list-btn-title">${esc(r.title)}</span>
+              <span class="list-btn-meta">trust ${esc(r.trust_score)} · ${esc(dateTxt)}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      $("bodyFind").querySelectorAll("[data-find-url]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.running) return;
+          runFromInspect(btn.dataset.findUrl);
+        });
+      });
+    }
+
+    function renderInspectCard(data) {
+      const outline = data.outline || [];
+      if (outline.length === 0) {
+        $("bodyInspect").innerHTML = `<p class="card-empty">No readable slices found on this page.</p>`;
+        return;
+      }
+      $("bodyInspect").innerHTML = outline
+        .slice(0, 4)
+        .map((s) => {
+          const isSel = s.slice_id === state.selectedSliceId;
+          return `
+            <button type="button" class="list-btn ${isSel ? "is-selected" : ""}" data-slice-id="${esc(s.slice_id)}">
+              <span class="list-btn-title">${esc(s.heading || s.slice_id)}</span>
+              <span class="list-btn-meta">${esc(s.slice_id)} · ${esc(s.kind)} · ~${esc(s.token_estimate)} tok</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      $("bodyInspect").querySelectorAll("[data-slice-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.running) return;
+          runOpenOnly(state.selectedUrl, btn.dataset.sliceId);
+        });
+      });
+    }
+
+    function renderOpenCard(data) {
+      const { highlight } = pickBestQuote(data.text || "", state.query);
+      const meta = `<div class="list-btn-meta" style="color:var(--navy-muted);opacity:1">${esc(data.slice_id)} · ${esc(data.token_estimate)} / ${esc(data.token_estimate_full)} tok</div>`;
+      if (data.kind === "table" && Array.isArray(data.table_headers) && Array.isArray(data.table_rows)) {
+        const ths = data.table_headers.map((h) => `<th>${esc(h)}</th>`).join("");
+        const trs = data.table_rows
+          .slice(0, 6)
+          .map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`)
+          .join("");
+        $("bodyOpen").innerHTML = `${meta}<div class="open-table-wrap"><table class="slice-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+        return;
+      }
+      const preview = String(data.text || "").slice(0, 460);
+      $("bodyOpen").innerHTML = `${meta}<div class="open-excerpt">${highlightExact(preview, highlight)}</div>`;
+    }
+
+    function isDemoMode() {
+      return $("sourceSelect").value === "fixtures";
+    }
+
+    async function runPipeline() {
+      const query = $("queryInput").value.trim();
+      if (!query || state.running) return;
+      state.query = query;
+      state.selectedUrl = null;
+      state.selectedSliceId = null;
+
+      setRunning(true);
+      renderProofLoading();
+      setStepStatus("find", "loading");
+      setStepStatus("inspect", "idle");
+      setStepStatus("open", "idle");
+      $("bodyFind").innerHTML = `<div class="loading-line"></div><div class="loading-line" style="width:72%"></div>`;
+      $("bodyInspect").innerHTML = `<p class="card-empty">Waiting for Find...</p>`;
+      $("bodyOpen").innerHTML = `<p class="card-empty">Waiting for Inspect...</p>`;
+      setExplainer("Step 1 of 3", "Finding sources", "Ranking matching pages by relevance, authority, and date.");
+
+      try {
+        const findData = await api("/api/find", {
+          query,
+          role: $("roleSelect").value,
+          freshness: $("freshnessSelect").value,
+          demo: isDemoMode(),
+        });
+        state.findData = findData;
+        const first = (findData.results || [])[0];
+        setStepStatus("find", "done", `${findData.elapsed_ms}ms`);
+        if (!first) {
+          renderFindCard(findData);
+          renderProofError("No matching sources found.");
+          setExplainer("No sources", "Nothing to inspect", findData.warnings?.[0]?.message || "Try a broader query or switch source.");
+          return;
+        }
+        state.selectedUrl = first.url;
+        renderFindCard(findData);
+        await runFromInspect(first.url, true);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        setStepStatus("find", "error");
+        $("bodyFind").innerHTML = `<div class="card-error">${esc(msg)}</div>`;
+        renderProofError(msg);
+        setExplainer("Error in Find", "Could not search", msg);
+      } finally {
+        setRunning(false);
+      }
+    }
+
+    async function runFromInspect(url, alreadyRunning = false) {
+      if (!url) return;
+      if (!alreadyRunning) setRunning(true);
+      state.selectedUrl = url;
+      state.selectedSliceId = null;
+      if (state.findData) renderFindCard(state.findData);
+      renderProofLoading();
+      setStepStatus("inspect", "loading");
+      setStepStatus("open", "idle");
+      $("bodyInspect").innerHTML = `<div class="loading-line"></div><div class="loading-line" style="width:68%"></div>`;
+      $("bodyOpen").innerHTML = `<p class="card-empty">Waiting for Inspect...</p>`;
+      setExplainer("Step 2 of 3", "Inspecting outline", "Slicing the page into headings, sections, and tables.");
+
+      try {
+        const inspectData = await api("/api/inspect", {
+          url,
+          query: state.query,
+          demo: isDemoMode(),
+        });
+        state.inspectData = inspectData;
+        const topSlice = (inspectData.outline || [])[0];
+        setStepStatus("inspect", "done", `${inspectData.elapsed_ms}ms`);
+        if (!topSlice) {
+          renderInspectCard(inspectData);
+          renderProofError("No readable slices returned by this source.");
+          setExplainer("No slices", "Source had no outline", "Pick another result from Find.");
+          return;
+        }
+        state.selectedSliceId = topSlice.slice_id;
+        renderInspectCard(inspectData);
+        await runOpenOnly(inspectData.url || url, topSlice.slice_id, true);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        setStepStatus("inspect", "error");
+        $("bodyInspect").innerHTML = `<div class="card-error">${esc(msg)}</div>`;
+        renderProofError(msg);
+        setExplainer("Error in Inspect", "Could not read page", msg);
+      } finally {
+        if (!alreadyRunning) setRunning(false);
+      }
+    }
+
+    async function runOpenOnly(url, sliceId, alreadyRunning = false) {
+      if (!url || !sliceId) return;
+      if (!alreadyRunning) setRunning(true);
+      state.selectedSliceId = sliceId;
+      if (state.inspectData) renderInspectCard(state.inspectData);
+      setStepStatus("open", "loading");
+      $("bodyOpen").innerHTML = `<div class="loading-line"></div><div class="loading-line" style="width:84%"></div>`;
+      setExplainer("Step 3 of 3", "Opening slice", "Pulling only the selected section or table.");
+
+      try {
+        const openData = await api("/api/open", {
+          url,
+          slice_id: sliceId,
+          demo: isDemoMode(),
+        });
+        state.openData = openData;
+        setStepStatus("open", "done", `${openData.elapsed_ms}ms`);
+        renderOpenCard(openData);
+        renderProofFromOpen(openData, state.query);
+        setExplainer(
+          "Complete",
+          "Quote extracted",
+          `Opened ${openData.slice_id} (${openData.token_estimate} tokens). Click any source or slice card to switch.`
+        );
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        setStepStatus("open", "error");
+        $("bodyOpen").innerHTML = `<div class="card-error">${esc(msg)}</div>`;
+        renderProofError(msg);
+        setExplainer("Error in Open", "Could not open slice", msg);
+      } finally {
+        if (!alreadyRunning) setRunning(false);
+      }
+    }
+
+    async function runVerifyClaims() {
+      const btn = $("verifyClaimsBtn");
+      const out = $("proofResults");
+      const claims = $("proofClaimsInput").value
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const query = $("queryInput").value.trim() || "How much does onboarding email lift activation?";
+
+      if (claims.length === 0) {
+        out.innerHTML = `<div class="card-error">Enter at least one claim to verify.</div>`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+      out.innerHTML = `<div class="proof-block" style="padding:28px;min-height:180px"><div class="loading-line" style="width:88%"></div><div class="loading-line" style="width:70%"></div></div>`;
+
+      try {
+        const data = await api("/api/research", {
+          query,
+          role: $("roleSelect").value,
+          freshness: $("freshnessSelect").value,
+          demo: isDemoMode(),
+          draft_claims: claims,
+        });
+
+        const kept = (data.verified_claims || [])
+          .map(
+            (v) => `
+              <div class="claim-card">
+                <div class="claim-card-head">
+                  <div class="claim-card-title">${esc(v.claim)}</div>
+                  <span class="proof-tag is-highlight">${esc(v.status)}</span>
+                </div>
+                <blockquote class="claim-quote">"${esc(v.quote)}"</blockquote>
+                <div class="claim-meta">${esc(v.url)} · ${esc(v.slice_id)} · ${esc(v.published_date || "Date unknown")}</div>
+              </div>
+            `
+          )
+          .join("");
+
+        const dropped = (data.dropped_claims || [])
+          .map(
+            (v) => `
+              <div class="claim-card is-dropped">
+                <div class="claim-card-head">
+                  <div class="claim-card-title">${esc(v.claim)}</div>
+                  <span class="proof-tag" style="border-color:var(--navy);color:var(--navy)">Dropped</span>
+                </div>
+                <div style="font-size:13px">${esc(v.reason)}</div>
+              </div>
+            `
+          )
+          .join("");
+
+        out.innerHTML = `
+          <h2 class="result-group-title">Kept (${(data.verified_claims || []).length}) · ${esc(data.elapsed_ms)}ms</h2>
+          ${kept || `<p class="card-empty" style="margin-bottom:16px">No claims survived verification.</p>`}
+          <h2 class="result-group-title" style="margin-top:16px">Dropped (${(data.dropped_claims || []).length})</h2>
+          ${dropped || `<p class="card-empty">None dropped.</p>`}
+        `;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        out.innerHTML = `<div class="card-error">${esc(msg)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Verify claims";
+      }
+    }
+
+    async function runScores() {
+      const btn = $("runScoresBtn");
+      const out = $("scoresOut");
+      const summary = $("scoresSummary");
+      btn.disabled = true;
+      btn.textContent = "Running...";
+      out.innerHTML = `<div class="proof-block" style="padding:28px;min-height:140px"><div class="loading-line" style="width:60%"></div><div class="loading-line" style="width:45%"></div></div>`;
+
+      try {
+        const data = await api("/api/benchmark");
+        summary.textContent = `${data.passed} / ${data.total} passed in ${data.elapsed_ms}ms.`;
+        out.innerHTML = `<div class="scores-grid">${(data.cases || [])
+          .map(
+            (c) => `
+              <div class="score-card ${c.passed ? "is-pass" : ""}">
+                <div class="score-card-head">
+                  <div class="score-card-name">${esc(c.name)}</div>
+                  <span class="proof-tag ${c.passed ? "is-highlight" : ""}" style="${c.passed ? "" : "border-color:var(--navy);color:var(--navy)"}">${c.passed ? "Pass" : "Fail"}</span>
+                </div>
+                <div class="score-card-detail">${esc(c.detail)}</div>
+                <div class="score-card-detail">${esc(c.elapsed_ms)}ms</div>
+              </div>
+            `
+          )
+          .join("")}</div>`;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        out.innerHTML = `<div class="card-error">${esc(msg)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run checks";
+      }
+    }
+
+    async function checkHealth() {
+      const pill = $("statusPill");
+      const txt = $("statusText");
+      try {
+        const h = await api("/health");
+        pill.classList.add("is-online");
+        pill.classList.remove("is-error");
+        txt.textContent = h.ok ? `Ready · ${h.contract || "v" + h.version}` : "Degraded";
+      } catch {
+        pill.classList.add("is-error");
+        pill.classList.remove("is-online");
+        txt.textContent = "Offline";
+      }
+    }
+
+    $("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      runPipeline();
+    });
+    $("seamRunBtn").addEventListener("click", () => runPipeline());
+    $("verifyClaimsBtn").addEventListener("click", () => runVerifyClaims());
+    $("runScoresBtn").addEventListener("click", () => runScores());
+
+    checkHealth();
+  </script>
+</body>
+</html>

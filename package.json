@@ -1,0 +1,23 @@
+{
+  "name": "hack-the-flame-agent-search",
+  "version": "0.1.0",
+  "description": "Evidence-backed search engine for agents (find, inspect, open, verify) built for Hack the Flame 2.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "mcp": "node dist/mcp.js",
+    "dev": "tsc -w -p tsconfig.json",
+    "bench": "npm run build && node dist/bench.js",
+    "test": "npm run build && node --test dist/tests/engine.test.js dist/tests/contract.test.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "unpdf": "^3.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  }
+}

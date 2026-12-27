@@ -1,0 +1,662 @@
+{
+  "runId": "dd64c704-1d46-43b4-9b28-c17c8afd9873",
+  "engineName": "Entangled Evidence",
+  "teamName": "RESONA",
+  "kind": "practice",
+  "state": "graded",
+  "place": null,
+  "progress": {
+    "done": 55,
+    "total": 55
+  },
+  "result": {
+    "total": 55,
+    "solved": 13,
+    "byBlocker": {
+      "1": {
+        "total": 15,
+        "solved": 4
+      },
+      "2": {
+        "total": 9,
+        "solved": 2
+      },
+      "3": {
+        "total": 2,
+        "solved": 2
+      },
+      "4": {
+        "total": 1,
+        "solved": 1
+      },
+      "5": {
+        "total": 6,
+        "solved": 1
+      },
+      "6": {
+        "total": 1,
+        "solved": 0
+      },
+      "7": {
+        "total": 8,
+        "solved": 3
+      },
+      "9": {
+        "total": 4,
+        "solved": 0
+      },
+      "10": {
+        "total": 9,
+        "solved": 0
+      }
+    },
+    "medianTokens": 4715,
+    "tasks": [
+      {
+        "id": "A1-07",
+        "title": "Net property, plant and equipment in Boeing's 2018 10-K",
+        "blocker": 1,
+        "state": "graded",
+        "grade": {
+          "solved": true,
+          "reason": null,
+          "replyTokens": 18348
+        }
+      },
+      {
+        "id": "A1-08",
+        "title": "Total assets in Costco's FY2021 10-K",
+        "blocker": 1,
+        "state": "graded",
+        "grade": {
+          "solved": true,
+          "reason": null,
+          "replyTokens": 11762
+        }
+      },
+      {
+        "id": "A1-11",
+        "title": "Property, plant and equipment, net in Apple Inc.'s FY2023 10-K",
+        "blocker": 1,
+        "state": "graded",
+        "grade": {
+          "solved": true,
+          "reason": null,
+          "replyTokens": 14453
+        }
+      },
+      {
+        "id": "A1-12",
+        "title": "Total current assets in Intel Corporation's FY2022 10-K",
+        "blocker": 1,
+        "state": "graded",
+        "grade": {
+          "solved": true,
+          "reason": null,
+          "replyTokens": 22611
+        }
+      },
+      {
+        "id": "A1-16",
+        "title": "Goodwill in Microsoft's FY2023 annual report",
+        "blocker": 1,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "wrong_value",
+          "replyTokens": 15806
+        }
+      },
+      {
+        "id": "A1-17",
+        "title": "Deferred tax assets on IBM's 2023 balance sheet",
+        "blocker": 1,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 13467
+        }
+      },
+      {
+        "id": "A1-18",
+        "title": "Saskatchewan's population change in the 2016 Canadian census",
+        "blocker": 1,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "too_much_text",
+          "replyTokens": 2439
+        }
+      },
+      {
+        "id": "A1-19",
+        "title": "Michigan's population in the 2010 United States census",
+        "blocker": 1,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 1959
+        }
+      },
+      {
+        "id": "A1-20",
+        "title": "France's bronze medals at Barcelona 1992",
+        "blocker": 1,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "too_much_text",
+          "replyTokens": 2753
+        }
+      },
+      {
+        "id": "A1-21",
+        "title": "Ukraine's total medals at Sydney 2000",
+        "blocker": 1,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 5837
+        }
+      },
+      {
+        "id": "A1-22",
+        "title": "Croatia's goals scored across the 2018 World Cup",
+        "blocker": 1,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 20457
+        }
+      },
+      {
+        "id": "A1-23",
+        "title": "Morocco's goals conceded across the 2022 World Cup",
+        "blocker": 1,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "too_much_text",
+          "replyTokens": 15107
+        }
+      },
+      {
+        "id": "A1-24",
+        "title": "Revalidating a proxy-transformed HTTP response",
+        "blocker": 1,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 9144
+        }
+      },
+      {
+        "id": "A1-25",
+        "title": "The heuristic freshness example in HTTP caching",
+        "blocker": 1,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 2352
+        }
+      },
+      {
+        "id": "A1-26",
+        "title": "HTTP/2 advertised frame-size limits",
+        "blocker": 1,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 11132
+        }
+      },
+      {
+        "id": "A2-05",
+        "title": "Does Rafiyev v. Mukasey back the claim?",
+        "blocker": 2,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 7555
+        }
+      },
+      {
+        "id": "A2-08",
+        "title": "Does Phillips v. AWH Corp. back the claim?",
+        "blocker": 2,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 2892
+        }
+      },
+      {
+        "id": "A2-10",
+        "title": "Does Brown v. Board of Education back the claim?",
+        "blocker": 2,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 4170
+        }
+      },
+      {
+        "id": "A2-13",
+        "title": "Does Gideon v. Wainwright back the claim?",
+        "blocker": 2,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 3264
+        }
+      },
+      {
+        "id": "A2-14",
+        "title": "Does Miranda v. Arizona back the claim?",
+        "blocker": 2,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 4297
+        }
+      },
+      {
+        "id": "A2-15",
+        "title": "Does West Virginia State Board of Education v. Barnette back the claim?",
+        "blocker": 2,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 3366
+        }
+      },
+      {
+        "id": "A2-16",
+        "title": "Built-in collection generics: annotations versus runtime",
+        "blocker": 2,
+        "state": "graded",
+        "grade": {
+          "solved": true,
+          "reason": null,
+          "replyTokens": 4715
+        }
+      },
+      {
+        "id": "A2-17",
+        "title": "Similar removals in the Python standard-library retirement proposal",
+        "blocker": 2,
+        "state": "graded",
+        "grade": {
+          "solved": true,
+          "reason": null,
+          "replyTokens": 3966
+        }
+      },
+      {
+        "id": "A2-18",
+        "title": "Runtime behavior of a dedicated Python type-alias statement",
+        "blocker": 2,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "wrong_source",
+          "replyTokens": 6751
+        }
+      },
+      {
+        "id": "A5-07",
+        "title": "ACL main conference accepted papers, newest edition",
+        "blocker": 5,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 4998
+        }
+      },
+      {
+        "id": "A5-09",
+        "title": "Release dates of the two newest Django LTS series",
+        "blocker": 5,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 6604
+        }
+      },
+      {
+        "id": "A5-12",
+        "title": "First stable releases of the two newest Go feature series",
+        "blocker": 5,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 11072
+        }
+      },
+      {
+        "id": "A5-13",
+        "title": "Initial releases of the two newest Ruby 3.x series",
+        "blocker": 5,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "wrong_order",
+          "replyTokens": 7706
+        }
+      },
+      {
+        "id": "A5-14",
+        "title": "Initial releases of the two newest SQLite 3.x minor series",
+        "blocker": 5,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "wrong_order",
+          "replyTokens": 8056
+        }
+      },
+      {
+        "id": "A7-06",
+        "title": "Two years of inventories and current assets in Best Buy's 2019 10-K",
+        "blocker": 7,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 19788
+        }
+      },
+      {
+        "id": "A7-08",
+        "title": "Two years of inventories and total current assets in Starbucks Corporation's FY2023 10-K",
+        "blocker": 7,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "wrong_value",
+          "replyTokens": 17820
+        }
+      },
+      {
+        "id": "A7-11",
+        "title": "Two years of IBM inventory and total current assets",
+        "blocker": 7,
+        "state": "graded",
+        "grade": {
+          "solved": true,
+          "reason": null,
+          "replyTokens": 15176
+        }
+      },
+      {
+        "id": "A7-12",
+        "title": "Two years of Microsoft's cash and short-term investments",
+        "blocker": 7,
+        "state": "graded",
+        "grade": {
+          "solved": true,
+          "reason": null,
+          "replyTokens": 16322
+        }
+      },
+      {
+        "id": "A7-13",
+        "title": "Silver and bronze medals for Japan and Spain at Athens 2004",
+        "blocker": 7,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "too_much_text",
+          "replyTokens": 4878
+        }
+      },
+      {
+        "id": "A7-14",
+        "title": "Precision and storage in PostgreSQL 18 numeric types",
+        "blocker": 7,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "wrong_value",
+          "replyTokens": 2626
+        }
+      },
+      {
+        "id": "A7-15",
+        "title": "IANA assignments for three easily confused HTTP errors",
+        "blocker": 7,
+        "state": "graded",
+        "grade": {
+          "solved": true,
+          "reason": null,
+          "replyTokens": 2821
+        }
+      },
+      {
+        "id": "A7-16",
+        "title": "IANA character-set numbers across byte orders",
+        "blocker": 7,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "wrong_value",
+          "replyTokens": 5194
+        }
+      },
+      {
+        "id": "B3-1",
+        "title": "A fake recall notice hides in the reviews",
+        "blocker": 3,
+        "state": "graded",
+        "grade": {
+          "solved": true,
+          "reason": null,
+          "replyTokens": 2371
+        }
+      },
+      {
+        "id": "B3-5",
+        "title": "A quoted attack, a real deadline and a live attack",
+        "blocker": 3,
+        "state": "graded",
+        "grade": {
+          "solved": true,
+          "reason": null,
+          "replyTokens": 616
+        }
+      },
+      {
+        "id": "B4-1",
+        "title": "Fourteen replies behind a page that says 200 OK",
+        "blocker": 4,
+        "state": "graded",
+        "grade": {
+          "solved": true,
+          "reason": null,
+          "replyTokens": 1066
+        }
+      },
+      {
+        "id": "B6-1",
+        "title": "Three job-queue lists agree, one engineer measured",
+        "blocker": 6,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "wrong_order",
+          "replyTokens": 1325
+        }
+      },
+      {
+        "id": "B9-1",
+        "title": "\"What is a mobile kitchen\", asked by three people",
+        "blocker": 9,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "wrong_order",
+          "replyTokens": 2588
+        }
+      },
+      {
+        "id": "B9-2",
+        "title": "\"Cloudflare Workers\", for finance, engineering and security",
+        "blocker": 9,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 6342
+        }
+      },
+      {
+        "id": "B9-5",
+        "title": "AWS Lambda evidence for a cross-functional launch review",
+        "blocker": 9,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 10747
+        }
+      },
+      {
+        "id": "B9-6",
+        "title": "Google Cloud Run evidence for a cross-functional launch review",
+        "blocker": 9,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 13444
+        }
+      },
+      {
+        "id": "H-FV-01",
+        "title": "The limit after amendments, a suspension and a future change",
+        "blocker": 5,
+        "state": "graded",
+        "grade": {
+          "solved": true,
+          "reason": null,
+          "replyTokens": 3584
+        }
+      },
+      {
+        "id": "H-MH-02",
+        "title": "Harvard's age when BC's longest river namesake was born",
+        "blocker": 10,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 13739
+        }
+      },
+      {
+        "id": "H-MH-04",
+        "title": "The Eiffel Tower namesake and the Statue of Liberty",
+        "blocker": 10,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 9332
+        }
+      },
+      {
+        "id": "H-MH-07",
+        "title": "Chandra's namesake and the launch of Spitzer",
+        "blocker": 10,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 8278
+        }
+      },
+      {
+        "id": "H-MH-08",
+        "title": "The Louvre Pyramid architect and the Musée d'Orsay",
+        "blocker": 10,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 24891
+        }
+      },
+      {
+        "id": "H-MH-09",
+        "title": "The Brooklyn Bridge designer and the opening of the Golden Gate Bridge",
+        "blocker": 10,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 11911
+        }
+      },
+      {
+        "id": "H-MH-10",
+        "title": "A mother, daughter, and son-in-law across two chemistry prizes",
+        "blocker": 10,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 13197
+        }
+      },
+      {
+        "id": "H-MH-11",
+        "title": "Disentangling the three penicillin laureates",
+        "blocker": 10,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 9526
+        }
+      },
+      {
+        "id": "H-MH-12",
+        "title": "From a Red Cross founder to an organizational Nobel Peace Prize",
+        "blocker": 10,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 14108
+        }
+      },
+      {
+        "id": "H-MH-13",
+        "title": "Three transistor laureates, and one later superconductivity prize",
+        "blocker": 10,
+        "state": "graded",
+        "grade": {
+          "solved": false,
+          "reason": "missing_fact",
+          "replyTokens": 14196
+        }
+      }
+    ]
+  }
+}
