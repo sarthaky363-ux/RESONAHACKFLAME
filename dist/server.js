@@ -1,6 +1,7 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runBenchmarkSuite } from "./benchmark_runner.js";
 import { CONTRACT_VERSION, handleContractFind, handleContractInspect, handleContractOpen, toContractErrorBody, } from "./contract.js";
@@ -10,7 +11,18 @@ import { createFlightTrace, FlightRecorder } from "./flight_recorder.js";
 import { research } from "./research.js";
 import { FindInputSchema, InspectInputSchema, OpenInputSchema, ResearchInputSchema, VerifyBatchInputSchema, VerifyInputSchema, } from "./types.js";
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const PUBLIC_HTML = join(__dirname, "..", "public", "index.html");
+function resolvePublicHtml() {
+    const candidates = [
+        join(process.cwd(), "public", "index.html"),
+        join(__dirname, "..", "public", "index.html"),
+        join(__dirname, "public", "index.html"),
+    ];
+    for (const candidate of candidates) {
+        if (existsSync(candidate))
+            return candidate;
+    }
+    return candidates[0];
+}
 function parsePort() {
     const idx = process.argv.indexOf("--port");
     if (idx !== -1 && process.argv[idx + 1]) {
@@ -49,7 +61,7 @@ async function readJsonBody(req) {
         return {};
     return JSON.parse(raw);
 }
-const server = createServer(async (req, res) => {
+export async function handleRequest(req, res) {
     const reqUrl = new URL(req.url ?? "/", `http://127.0.0.1:${PORT}`);
     const path = reqUrl.pathname;
     const isContractPath = path === "/find" || path === "/inspect" || path === "/open";
@@ -67,7 +79,7 @@ const server = createServer(async (req, res) => {
             return;
         }
         if (req.method === "GET" && (path === "/" || path === "/index.html")) {
-            const html = await readFile(PUBLIC_HTML, "utf8");
+            const html = await readFile(resolvePublicHtml(), "utf8");
             res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
             res.end(html);
             return;
@@ -235,9 +247,16 @@ const server = createServer(async (req, res) => {
         const status = err && typeof err === "object" && "name" in err && err.name === "ZodError" ? 400 : 500;
         sendJson(res, status, { error: message });
     }
-});
-server.listen(PORT, "127.0.0.1", () => {
-    console.log(`Hack the Flame Agent Search v0.3 (${CONTRACT_VERSION}) listening on http://127.0.0.1:${PORT}`);
-    console.log(`Contract: POST /find | /inspect | /open  |  Flight log: ${flightRecorder.eventsPath}`);
-});
+}
+export default handleRequest;
+const isMain = !process.env.VERCEL &&
+    Boolean(process.argv[1]) &&
+    resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
+if (isMain) {
+    const server = createServer(handleRequest);
+    server.listen(PORT, "127.0.0.1", () => {
+        console.log(`Hack the Flame Agent Search v0.3 (${CONTRACT_VERSION}) listening on http://127.0.0.1:${PORT}`);
+        console.log(`Contract: POST /find | /inspect | /open  |  Flight log: ${flightRecorder.eventsPath}`);
+    });
+}
 //# sourceMappingURL=server.js.map
